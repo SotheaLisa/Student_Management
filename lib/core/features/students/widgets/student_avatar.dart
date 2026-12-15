@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
 
-class StudentAvatar extends StatelessWidget {
-  const StudentAvatar({super.key, required this.name, this.imageUrl, this.radius = 24});
+import '../core/constants/app_colors.dart';
+import '../data/models/student.dart';
 
-  final String name;
-  final String? imageUrl;
-  final double radius;
+class StudentAvatar extends StatelessWidget {
+  const StudentAvatar({required this.student, this.size = 48, super.key});
+
+  final Student student;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final initials = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).take(2).map((part) => part[0].toUpperCase()).join();
-    return CircleAvatar(
-      radius: radius,
-      backgroundImage: imageUrl == null || imageUrl!.isEmpty ? null : NetworkImage(imageUrl!),
-      child: imageUrl == null || imageUrl!.isEmpty ? Text(initials.isEmpty ? '?' : initials) : null,
+    final isFemale = student.gender == 'Female';
+    final background = isFemale ? AppColors.lightPurple : AppColors.lightBlue;
+    final foreground = isFemale ? const Color(0xFF805AD5) : AppColors.primary;
+
+    return Container(
+      height: size,
+      width: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+      child: Text(
+        student.initials,
+        style: TextStyle(color: foreground, fontWeight: FontWeight.w700, fontSize: size * 0.30),
+      ),
     );
   }
 }
