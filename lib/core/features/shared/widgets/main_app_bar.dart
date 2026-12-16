@@ -10,5 +10,8 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
-  Widget build(BuildContext context) => AppBar(title: Text(title), actions: actions);
+  Widget build(BuildContext context) => AppBar(
+        title: Text(title),
+        actions: actions,
+      );
 }

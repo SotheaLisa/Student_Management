@@ -1,6 +1,7 @@
+
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../../../core/constants/app_colors.dart';
 
 class StudentFilter extends StatelessWidget {
   const StudentFilter({
@@ -25,6 +26,7 @@ class StudentFilter extends StatelessWidget {
         itemBuilder: (context, index) {
           final option = options[index];
           final isSelected = selected == option;
+
           return ChoiceChip(
             label: Text(option),
             selected: isSelected,
@@ -33,13 +35,21 @@ class StudentFilter extends StatelessWidget {
             labelStyle: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w600,
-              color: isSelected ? AppColors.white : AppColors.textSecondary,
+              color: isSelected
+                  ? AppColors.white
+                  : AppColors.textSecondary,
             ),
             selectedColor: AppColors.primary,
             backgroundColor: AppColors.white,
-            side: BorderSide(color: isSelected ? AppColors.primary : AppColors.border),
+            side: BorderSide(
+              color: isSelected
+                  ? AppColors.primary
+                  : AppColors.border,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
           );
         },
       ),

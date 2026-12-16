@@ -1,27 +1,57 @@
 import 'package:flutter/material.dart';
+import '../../../constants/app_colors.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.title, this.message, this.icon = Icons.inbox_outlined, this.action});
-
   final String title;
-  final String? message;
+  final String message;
   final IconData icon;
-  final Widget? action;
+
+  const EmptyState({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.icon,
+  });
 
   @override
-  Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 48, color: Theme.of(context).colorScheme.outline),
-            const SizedBox(height: 12),
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            if (message != null) ...[
-              const SizedBox(height: 4),
-              Text(message!, textAlign: TextAlign.center),
-            ],
-            if (action != null) ...[const SizedBox(height: 16), action!],
-          ]),
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 104,
+              height: 104,
+              decoration: const BoxDecoration(
+                color: AppColors.lightBlue,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 52, color: AppColors.primary),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 9),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                height: 1.5,
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
