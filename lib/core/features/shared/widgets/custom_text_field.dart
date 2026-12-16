@@ -1,33 +1,34 @@
 import 'package:flutter/material.dart';
+import '../../../constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
+  final TextEditingController? controller;
+  final String label;
+  final IconData? prefixIcon;
+  final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
+
   const CustomTextField({
     super.key,
-    required this.label,
     this.controller,
-    this.validator,
-    this.keyboardType,
+    required this.label,
     this.prefixIcon,
-    this.maxLines = 1,
+    this.keyboardType,
+    this.validator,
   });
 
-  final String label;
-  final TextEditingController? controller;
-  final String? Function(String?)? validator;
-  final TextInputType? keyboardType;
-  final IconData? prefixIcon;
-  final int maxLines;
-
   @override
-  Widget build(BuildContext context) => TextFormField(
-        controller: controller,
-        validator: validator,
-        keyboardType: keyboardType,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          labelText: label,
-          prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
-          border: const OutlineInputBorder(),
-        ),
-      );
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      validator: validator,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: prefixIcon == null
+            ? null
+            : Icon(prefixIcon, color: AppColors.primary),
+      ),
+    );
+  }
 }

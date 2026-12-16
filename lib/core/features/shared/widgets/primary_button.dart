@@ -12,8 +12,8 @@ class PrimaryButton extends StatelessWidget {
         width: double.infinity,
         child: FilledButton.icon(
           onPressed: onPressed,
-          icon: Icon(icon ?? Icons.check),
-          label: Text(label),
+          icon: Icon(icon ?? Icons.check_rounded),
+          label: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
         ),
       );
 }
