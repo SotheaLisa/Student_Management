@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'core/features/dashboard/screens/dashboard_screen.dart';
-import 'core/features/departments/screens/department_list_screen.dart';
-import 'core/features/profile/screens/profile_screen.dart';
-import 'core/features/shared/widgets/bottom_nav_bar.dart';
-import 'core/features/students/screens/student_list_screen.dart';
-import 'core/theme/app_theme.dart';
+import '../core/features/dashboard/screens/dashboard_screen.dart';
+import '../core/features/departments/screens/department_list_screen.dart';
+import '../core/features/profile/screens/profile_screen.dart';
+import '../core/features/shared/widgets/bottom_nav_bar.dart';
+import '../core/features/students/screens/student_list_screen.dart';
+import '../core/theme/app_theme.dart';
 
 class StudentManagementApp extends StatelessWidget {
   const StudentManagementApp({super.key});

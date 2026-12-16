@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_colors.dart';
+import '../../../constants/app_colors.dart';
 import '../../../data/models/student.dart';
 import '../../../data/services/department_service.dart';
 import 'student_avatar.dart';

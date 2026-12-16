@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
-import '../core/constants/app_strings.dart';
-import '../data/models/student.dart';
-import '../data/services/department_service.dart';
-import '../data/services/student_service.dart';
-import '../shared/widgets/empty_state.dart';
-import '../shared/widgets/main_app_bar.dart';
+import '../../../constants/app_colors.dart';
+import '../../../constants/app_strings.dart';
+import '../../../data/models/student.dart';
+import '../../../data/services/department_service.dart';
+import '../../../data/services/student_service.dart';
+import '../../shared/widgets/empty_state.dart';
+import '../../shared/widgets/main_app_bar.dart';
 import '../widgets/student_card.dart';
 import '../widgets/student_filter.dart';
 import '../widgets/student_search.dart';

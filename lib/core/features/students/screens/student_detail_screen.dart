@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
-import '../core/utils/date_helper.dart';
-import '../data/models/student.dart';
-import '../data/services/department_service.dart';
-import '../data/services/student_service.dart';
-import '../shared/widgets/primary_button.dart';
+import '../../../constants/app_colors.dart';
+import '../../../utils/date_helper.dart';
+import '../../../data/models/student.dart';
+import '../../../data/services/department_service.dart';
+import '../../../data/services/student_service.dart';
+import '../../shared/widgets/primary_button.dart';
 import '../widgets/student_avatar.dart';
 import 'student_form_screen.dart';
 
