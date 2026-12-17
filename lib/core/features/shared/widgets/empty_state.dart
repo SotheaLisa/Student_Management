@@ -6,12 +6,13 @@ class EmptyState extends StatelessWidget {
   final String message;
   final IconData icon;
 
-  const EmptyState({
+    const EmptyState({
     super.key,
     required this.title,
-    required this.message,
-    required this.icon,
-  });
+    String? message,
+    String? description,
+    this.icon = Icons.search_off_rounded,
+  }) : message = message ?? description ?? '';
 
   @override
   Widget build(BuildContext context) {
