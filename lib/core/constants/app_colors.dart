@@ -13,4 +13,6 @@ class AppColors {
   static const success = Color(0xFF2E9D69);
   static const warning = Color(0xFFFFA726);
   static const white = Colors.white;
+  static const error = Color(0xFFDC2626);
+  static const lightPurple = Color(0xFFF3ECFF);
 }
