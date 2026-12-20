@@ -197,7 +197,7 @@ import '../../../data/services/student_service.dart';
 import '../../shared/widgets/primary_button.dart';
 import '../widgets/student_avatar.dart';
 import 'student_form_screen.dart';
-
+import '../../../data/api_client.dart';
 class StudentDetailScreen extends StatefulWidget {
   const StudentDetailScreen({
     required this.student,
@@ -294,17 +294,18 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
       },
     );
 
-    if (confirmed == true && mounted) {
+        if (confirmed == true && mounted) {
       final messenger = ScaffoldMessenger.of(context);
-
-      StudentService.instance.deleteStudent(_student.id);
-
+      try {
+        await StudentService.instance.deleteStudent(_student.id);
+      } on ApiException catch (e) {
+        messenger.showSnackBar(SnackBar(content: Text(e.message)));
+        return;
+      }
+      if (!mounted) return;
       Navigator.pop(context);
-
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Student deleted successfully.'),
-        ),
+        const SnackBar(content: Text('Student deleted successfully.')),
       );
     }
   }

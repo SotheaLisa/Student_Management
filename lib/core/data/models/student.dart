@@ -11,6 +11,18 @@ class Student {
     required this.createdAt,
   });
 
+  factory Student.fromJson(Map<String, dynamic> json) => Student(
+        id: json['id'] as int,
+        studentCode: json['studentCode'] as String? ?? '',
+        fullName: json['fullName'] as String? ?? '',
+        gender: json['gender'] as String? ?? '',
+        dateOfBirth: DateTime.parse(json['dateOfBirth'] as String),
+        email: json['email'] as String? ?? '',
+        phone: json['phone'] as String? ?? '',
+        departmentId: json['departmentId'] as int,
+        createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+      );
+
   final int id;
   final String studentCode;
   final String fullName;

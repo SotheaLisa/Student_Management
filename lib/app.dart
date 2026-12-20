@@ -56,8 +56,9 @@
 //     );
 //   }
 // }
+import 'core/data/services/department_service.dart';
+import 'core/data/services/student_service.dart';
 import 'package:flutter/material.dart';
-
 import 'core/features/dashboard/screens/dashboard_screen.dart';
 import 'core/features/departments/screens/department_list_screen.dart';
 import 'core/features/profile/screens/profile_screen.dart';
@@ -78,6 +79,7 @@ class StudentManagementApp extends StatelessWidget {
     );
   }
 }
+ 
 
 /// Main application shell for the four main sections (mobile only).
 /// IndexedStack keeps each screen alive while switching tabs.
@@ -97,7 +99,20 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     DepartmentListScreen(),
     ProfileScreen(),
   ];
+    @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
 
+  Future<void> _loadData() async {
+    await DepartmentService.instance.load();
+    await StudentService.instance.load();
+    final error = DepartmentService.instance.error ?? StudentService.instance.error;
+    if (error != null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+    }
+  }
   void _onDestinationSelected(int index) {
     if (index == _currentIndex) return;
     setState(() => _currentIndex = index);
