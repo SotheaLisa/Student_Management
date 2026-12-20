@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'department_form_screen.dart';
 import '../../../constants/app_colors.dart';
 import '../../../data/models/department.dart';
 import '../../../data/services/department_service.dart';
@@ -28,54 +28,65 @@ class DepartmentListScreen extends StatelessWidget {
     );
   }
 
+  void _createDepartment(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const DepartmentFormScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final departments = DepartmentService.instance.departments;
+    // Rebuilds when departments or students are added, edited or deleted.
+    return AnimatedBuilder(
+      animation: Listenable.merge([DepartmentService.instance, StudentService.instance]),
+      builder: (context, _) {
+        final departments = DepartmentService.instance.departments;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Column(
-        children: [
-          ScreenHeader(
-            title: 'Departments',
-            subtitle: '${departments.length} departments available',
+        return Scaffold(
+          backgroundColor: AppColors.background,
+                    floatingActionButton: FloatingActionButton(
+            heroTag: null,
+            tooltip: 'Create department',
+            onPressed: () => _createDepartment(context),
+            child: const Icon(Icons.add),
           ),
-          Expanded(
-            // Rebuilds the counts when students are added, edited or deleted.
-            child: AnimatedBuilder(
-              animation: StudentService.instance,
-              builder: (context, _) {
-                if (departments.isEmpty) {
-                  return const EmptyState(
-                    title: 'No departments yet',
-                    message: 'Departments will appear here when they are added.',
-                    icon: Icons.apartment_outlined,
-                  );
-                }
-
-                return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                  itemCount: departments.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final department = departments[index];
-                    final count = StudentService.instance.students
-                        .where((student) => student.departmentId == department.id)
-                        .length;
-                    return _DepartmentTile(
-                      name: department.name,
-                      code: department.code,
-                      count: count,
-                      color: _accents[index % _accents.length],
-                      onTap: () => _showStudents(context, department),
-                    );
-                  },
-                );
-              },
-            ),
+          body: Column(
+            children: [
+              ScreenHeader(
+                title: 'Departments',
+                subtitle: '${departments.length} departments available',
+              ),
+              Expanded(
+                child: departments.isEmpty
+                    ? const EmptyState(
+                        title: 'No departments yet',
+                        message: 'Tap Create to add your first department.',
+                        icon: Icons.apartment_outlined,
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 88),
+                        itemCount: departments.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 12),
+                        itemBuilder: (context, index) {
+                          final department = departments[index];
+                          final count = StudentService.instance.students
+                              .where((student) => student.departmentId == department.id)
+                              .length;
+                          return _DepartmentTile(
+                            name: department.name,
+                            code: department.code,
+                            count: count,
+                            color: _accents[index % _accents.length],
+                            onTap: () => _showStudents(context, department),
+                          );
+                        },
+                      ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
