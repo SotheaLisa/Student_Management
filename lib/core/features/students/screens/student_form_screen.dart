@@ -47,7 +47,7 @@ import '../../../utils/date_helper.dart';
 import '../../../utils/validators.dart';
 import '../../shared/widgets/primary_button.dart';
 import '../../shared/widgets/screen_header.dart';
-
+import '../../../data/api_client.dart';
 class StudentFormScreen extends StatefulWidget {
   const StudentFormScreen({super.key, this.student});
 
@@ -250,43 +250,45 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
     return taken ? 'This student ID is already used' : null;
   }
 
-  void _save() {
+    Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
 
     final service = StudentService.instance;
     final code = _code.text.trim().toUpperCase();
 
-    if (_isEditing) {
-      service.updateStudent(
-        id: widget.student!.id,
-        studentCode: code,
-        fullName: _name.text,
-        gender: _gender!,
-        dateOfBirth: _dateOfBirth!,
-        email: _email.text,
-        phone: _phone.text,
-        departmentId: _departmentId!,
-      );
-    } else {
-      service.addStudent(
-        studentCode: code,
-        fullName: _name.text,
-        gender: _gender!,
-        dateOfBirth: _dateOfBirth!,
-        email: _email.text,
-        phone: _phone.text,
-        departmentId: _departmentId!,
-      );
+    try {
+      if (_isEditing) {
+        await service.updateStudent(
+          id: widget.student!.id,
+          studentCode: code,
+          fullName: _name.text,
+          gender: _gender!,
+          dateOfBirth: _dateOfBirth!,
+          email: _email.text,
+          phone: _phone.text,
+          departmentId: _departmentId!,
+        );
+      } else {
+        await service.addStudent(
+          studentCode: code,
+          fullName: _name.text,
+          gender: _gender!,
+          dateOfBirth: _dateOfBirth!,
+          email: _email.text,
+          phone: _phone.text,
+          departmentId: _departmentId!,
+        );
+      }
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      return;
     }
 
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          _isEditing ? 'Student updated.' : 'Student added.',
-        ),
-      ),
+      SnackBar(content: Text(_isEditing ? 'Student updated.' : 'Student added.')),
     );
-
     Navigator.of(context).pop(true);
   }
 

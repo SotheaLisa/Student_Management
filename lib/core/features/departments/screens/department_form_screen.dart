@@ -5,7 +5,7 @@ import '../../../utils/validators.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/main_app_bar.dart';
 import '../../shared/widgets/primary_button.dart';
-
+import '../../../data/api_client.dart';
 class DepartmentFormScreen extends StatefulWidget {
   const DepartmentFormScreen({super.key});
 
@@ -40,13 +40,20 @@ class _DepartmentFormScreenState extends State<DepartmentFormScreen> {
     return DepartmentService.instance.codeExists(value) ? 'This code is already used' : null;
   }
 
-  void _save() {
+    Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    DepartmentService.instance.addDepartment(
-      code: _code.text,
-      name: _name.text,
-      description: _description.text,
-    );
+    try {
+      await DepartmentService.instance.addDepartment(
+        code: _code.text,
+        name: _name.text,
+        description: _description.text,
+      );
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      return;
+    }
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Department created.')));
     Navigator.of(context).pop(true);
   }
