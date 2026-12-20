@@ -16,7 +16,7 @@ class ApiException implements Exception {
 ///   Android emulator:  http://10.0.2.2:8000/api
 ///   Real phone:        http://YOUR_PC_IP:8000/api
 class ApiClient {
-  static const baseUrl = 'http://127.0.0.1:8000/api';
+  static const baseUrl = "http://10.0.2.2:8000/api";
 
   static Future<List<Map<String, dynamic>>> getList(String path) async {
     final data = await _send('GET', path);
